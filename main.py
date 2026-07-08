@@ -1,12 +1,11 @@
 class ToDoList:
-    max_available_id = 0
-
     def __init__(self):
         self.__tasks = []
+        self.__max_available_id = 0
 
     class Task:
-        def __init__(self, id: int, description: str):
-            self.__id = id
+        def __init__(self, task_id: int, description: str):
+            self.__task_id = task_id
             self.__description = description
             self.__status = False
 
@@ -16,8 +15,8 @@ class ToDoList:
         def get_description(self) -> str:
             return self.__description
 
-        def get_id(self) -> int:
-            return self.__id
+        def get_task_id(self) -> int:
+            return self.__task_id
 
         def complete(self) -> None:
             self.__status = True
@@ -32,11 +31,11 @@ class ToDoList:
 
         print("\nЗадачи::")
         for i, task in enumerate(self.__tasks, 1):
-            print(f"{i}. {task.get_description()} {task.get_status()} (id={task.get_id()})")
+            print(f"{i}. {task.get_description()} {task.get_status()} (id={task.get_task_id()})")
 
     def __add_task(self, task: str) -> None:
-        task = self.Task(self.max_available_id, task)
-        self.max_available_id += 1
+        task = self.Task(self.__max_available_id, task)
+        self.__max_available_id += 1
         self.__tasks.append(task)
         print("Задача успешно добавлена.")
 
@@ -50,7 +49,7 @@ class ToDoList:
 
     def __remove_task(self, task_id: int) -> bool:
         for i, task in enumerate(self.get_tasks()):
-            if task.get_id() == task_id:
+            if task.get_task_id() == task_id:
                 self.get_tasks().pop(i)
                 print(f"Задача (ID: {task_id}) успешно удалена.")
                 return True
@@ -67,7 +66,7 @@ class ToDoList:
 
     def __complete_task(self, task_id) -> bool:
         for task in self.get_tasks():
-            if task.get_id() == task_id:
+            if task.get_task_id() == task_id:
                 task.complete()
                 print(f"Задача (ID: {task_id}) выполнена.")
                 return True
@@ -95,16 +94,16 @@ def initialize_menu(to_do_list: ToDoList) -> dict:
     menu = {
         "1":
             {"name": "Вывести все задачи",
-             "action": lambda to_do_list: to_do_list.list_tasks()},
+             "action": lambda: to_do_list.list_tasks()},
         "2":
             {"name": "Добавить задачу",
-             "action": lambda to_do_list: to_do_list.try_add_task()},
+             "action": lambda: to_do_list.try_add_task()},
         "3":
             {"name": "Удалить задачу",
-             "action": lambda to_do_list: to_do_list.try_remove_task()},
+             "action": lambda: to_do_list.try_remove_task()},
         "4":
             {"name": "Завершить задачу",
-             "action": lambda to_do_list: to_do_list.try_complete_task()},
+             "action": lambda: to_do_list.try_complete_task()},
         "exit":
             {"name": "Выйти из программы.",
              "action": None}
@@ -123,7 +122,7 @@ def main():
 
         if input_value in menu:
             if menu[input_value]["action"]:
-                menu[input_value]["action"](to_do_list)
+                menu[input_value]["action"]()
             else:
                 print("\nЗавершение работы программы.")
                 break
@@ -133,3 +132,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
